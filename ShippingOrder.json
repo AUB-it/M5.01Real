@@ -25,9 +25,10 @@
       "format": "date-time",
       "description": "Timestamp for when the order is handled"
     },
-    "shippingProviderId": {
-      "type": "integer",
-      "description": "ID of the shipping provider"
+    "shippingProvider": {
+      "type": "string",
+      "enum": ["GLS", "Dao", "Bring", "Post Nord", "Other"],
+      "description": "Shipping provider for the order"
     }
   },
   "required": ["shippingOrderId", "orderId", "address", "status", "handlingTime", "shippingProviderId"]

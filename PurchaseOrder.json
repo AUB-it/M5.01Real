@@ -70,7 +70,7 @@
     },
     "orderStatus": {
       "type": "string",
-      "enum": ["Pending", "Paid", "Shipped", "Delivered", "Cancelled"],
+      "enum": ["PENDING", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED"],
       "description": "Current status of the order"
     },
     "confirmationNumber": {
