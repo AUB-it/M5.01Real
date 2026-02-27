@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ShippingOrder",
+  "type": "object",
+  "properties": {
+    "shippingOrderId": {
+      "type": "integer",
+      "description": "ID of the shipping order"
+    },
+    "orderId": {
+      "type": "integer",
+      "description": "Unique identifier for the order"
+    },
+    "address": {
+      "type": "string",
+      "description": "Shipping address"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PENDING", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED"],
+      "description": "Status of the shipping order"
+    },
+    "handlingTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp for when the order is handled"
+    },
+    "shippingProviderId": {
+      "type": "integer",
+      "description": "ID of the shipping provider"
+    }
+  },
+  "required": ["shippingOrderId", "orderId", "address", "status", "handlingTime", "shippingProviderId"]
+}

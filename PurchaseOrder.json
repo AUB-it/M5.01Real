@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PurchaseOrder",
+  "description": "Schema for a purchase order",
+  "type": "object",
+  "properties": {
+    "orderId": {
+      "type": "integer",
+      "description": "Unique identifier for the order"
+    },
+    "customer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Person customer",
+          "properties": {
+            "personId": { "type": "integer" },
+            "firstName": { "type": "string" },
+            "lastName": { "type": "string" }
+          },
+          "required": ["personId", "firstName", "lastName"]
+        },
+        {
+          "type": "object",
+          "description": "Organization customer",
+          "properties": {
+            "organizationId": { "type": "integer" },
+            "name": { "type": "string" }
+          },
+          "required": ["organizationId", "name"]
+        }
+      ],
+      "description": "Customer can be a person or an organization"
+    },
+    "billingAddress": {
+      "type": "string",
+      "description": "Billing address for the order"
+    },
+    "discount": {
+      "type": "integer",
+      "description": "Discount amount in percent or value"
+    },
+    "discountCode": {
+      "type": "string",
+      "description": "Discount code applied to the order"
+    },
+    "orderDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date and time when order was placed"
+    },
+    "orderedItem": {
+      "type": "array",
+      "description": "List of ordered items",
+      "items": {
+        "type": "object",
+        "properties": {
+          "itemId": { "type": "integer" },
+          "name": { "type": "string" },
+          "quantity": { "type": "integer" },
+          "price": { "type": "number" }
+        },
+        "required": ["itemId", "name", "quantity", "price"]
+      }
+    },
+    "paymentMethod": {
+      "type": "string",
+      "enum": ["MasterCard", "Dankort", "MobilePay", "BankTransfer", "CashOnDelivery"],
+      "description": "Payment method selected"
+    },
+    "orderStatus": {
+      "type": "string",
+      "enum": ["Pending", "Paid", "Shipped", "Delivered", "Cancelled"],
+      "description": "Current status of the order"
+    },
+    "confirmationNumber": {
+      "type": "string",
+      "description": "Order confirmation number"
+    },
+    "shippingProvider": {
+      "type": "string",
+      "enum": ["GLS", "Dao", "Bring", "Post Nord", "Other"],
+      "description": "Shipping provider for the order"
+    }
+  },
+  "required": [
+    "orderId",
+    "customer",
+    "billingAddress",
+    "orderDate",
+    "orderedItem",
+    "paymentMethod",
+    "orderStatus",
+    "confirmationNumber",
+    "shippingProvider"
+  ]
+}
